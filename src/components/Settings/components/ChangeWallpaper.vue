@@ -2,7 +2,6 @@
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 
-import SegmentIndicator from '~/components/SegmentIndicator.vue'
 import Select from '~/components/Select.vue'
 import { useDark } from '~/composables/useDark'
 import { importSettingsStorage } from '~/composables/useSettingsStorage'
@@ -58,6 +57,11 @@ const pendingUploads = new Map<WallpaperSettingKey, File>()
 const { isDark } = useDark()
 const uploadWallpaperRef = ref<HTMLInputElement | null>(null)
 const editingTheme = ref<EditingTheme>(isDark.value ? 'dark' : 'light')
+
+const wallpaperThemeTargetOptions = computed(() => [
+  { value: 'light' as const, label: t('settings.theme_opt.light') },
+  { value: 'dark' as const, label: t('settings.theme_opt.dark') },
+])
 
 const isGlobal = computed(() => props.type === 'global')
 
@@ -606,38 +610,12 @@ onMounted(() => {
         :title="$t('settings.wallpaper_theme_target')"
         right-width="auto"
       >
-        <div
-          class="bew-segment-control bew-segment-control--surface"
-          :class="{ 'bew-segment-control--solid': !settings.enableFrostedGlass }"
-          role="radiogroup"
+        <Select
+          v-model="editingTheme"
+          :options="wallpaperThemeTargetOptions"
+          w="160px"
           :aria-label="$t('settings.wallpaper_theme_target')"
-        >
-          <SegmentIndicator :active-key="editingTheme" />
-          <button
-            type="button"
-            class="bew-segment-control__item"
-            data-segment-item
-            :data-active="editingTheme === 'light'"
-            role="radio"
-            :aria-checked="editingTheme === 'light'"
-            @click="editingTheme = 'light'"
-          >
-            <span class="bew-segment-control__icon i-mingcute:sun-line" aria-hidden="true" />
-            <span>{{ $t('settings.theme_opt.light') }}</span>
-          </button>
-          <button
-            type="button"
-            class="bew-segment-control__item"
-            data-segment-item
-            :data-active="editingTheme === 'dark'"
-            role="radio"
-            :aria-checked="editingTheme === 'dark'"
-            @click="editingTheme = 'dark'"
-          >
-            <span class="bew-segment-control__icon i-mingcute:moon-line" aria-hidden="true" />
-            <span>{{ $t('settings.theme_opt.dark') }}</span>
-          </button>
-        </div>
+        />
       </SettingsItem>
 
       <SettingsItem
