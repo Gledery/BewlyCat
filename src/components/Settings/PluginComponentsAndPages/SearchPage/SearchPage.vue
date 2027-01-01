@@ -7,7 +7,6 @@ import { settings } from '~/logic'
 import { shouldShowBewlyTopBar } from '~/utils/bilibiliTopBar'
 
 import ChangeWallpaper from '../../components/ChangeWallpaper.vue'
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItem from '../../components/SettingsItem.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsSwitch from '../../components/SettingsSwitch.vue'
@@ -79,20 +78,16 @@ function changeSearchBarFocusCharacter(url: string) {
       </template>
 
       <template v-if="isBewlyPagesEnabled">
-        <SettingsGrid :label="$t('settings.search_focus_effects')">
-          <SettingsSwitch
-            :title="$t('settings.bg_darkens_when_the_search_bar_is_focused')"
-            :label="$t('settings.bg_darkens_when_the_search_bar_is_focused_label')"
-            v-model="settings.searchPageDarkenOnSearchFocus"
-          />
+        <SettingsSwitch
+          :title="$t('settings.bg_darkens_when_the_search_bar_is_focused')"
+          v-model="settings.searchPageDarkenOnSearchFocus"
+        />
 
-          <SettingsSwitch
-            :title="$t('settings.bg_blurs_when_the_search_bar_is_focused')"
-            :label="$t('settings.bg_blurs_when_the_search_bar_is_focused_label')"
-            v-model="settings.searchPageBlurredOnSearchFocus"
-            performance-impact
-          />
-        </SettingsGrid>
+        <SettingsSwitch
+          :title="$t('settings.bg_blurs_when_the_search_bar_is_focused')"
+          v-model="settings.searchPageBlurredOnSearchFocus"
+          performance-impact
+        />
 
         <SettingsItem :title="$t('settings.choose_search_bar_focused_character')">
           <template #bottom>

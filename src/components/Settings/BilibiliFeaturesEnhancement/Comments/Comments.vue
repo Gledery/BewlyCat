@@ -8,7 +8,6 @@ import {
   COMMENT_REPLY_TREE_CONTAINER_MIN_HEIGHT,
 } from '~/logic/storage'
 
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsSelectRow from '../../components/SettingsSelectRow.vue'
 import SettingsSliderRow from '../../components/SettingsSliderRow.vue'
@@ -81,16 +80,14 @@ const commentReplyPaginationModeOptions = computed<
 
 <template>
   <SettingsItemGroup :title="$t('settings.group_comments')">
-    <SettingsGrid role="group" :aria-label="$t('settings.group_comments')">
-      <SettingsSwitch
-        v-for="option in commentToggleOptions"
-        :key="option.setting"
-        v-model="settings[option.setting]"
-        :title="option.label"
-        :desc="option.description"
-        :icon="option.icon"
-      />
-    </SettingsGrid>
+    <SettingsSwitch
+      v-for="option in commentToggleOptions"
+      :key="option.setting"
+      v-model="settings[option.setting]"
+      :title="option.label"
+      :desc="option.description"
+      :icon="option.icon"
+    />
 
     <SettingsSwitch
       :title="$t('settings.enable_comment_reply_tree_display')"
@@ -138,19 +135,17 @@ const commentReplyPaginationModeOptions = computed<
       v-model="settings.adjustCommentImageHeight"
     />
 
-    <SettingsGrid>
-      <SettingsSwitch
-        :title="$t('settings.hide_comment_image_scrollbar')"
-        :desc="$t('settings.hide_comment_image_scrollbar_desc')"
-        v-model="settings.hideCommentImageScrollbar"
-      />
+    <SettingsSwitch
+      :title="$t('settings.hide_comment_image_scrollbar')"
+      :desc="$t('settings.hide_comment_image_scrollbar_desc')"
+      v-model="settings.hideCommentImageScrollbar"
+    />
 
-      <SettingsSwitch
-        :title="$t('settings.image_viewer_close_at_bottom')"
-        :desc="$t('settings.image_viewer_close_at_bottom_desc')"
-        v-model="settings.imageViewerCloseAtBottom"
-      />
-    </SettingsGrid>
+    <SettingsSwitch
+      :title="$t('settings.image_viewer_close_at_bottom')"
+      :desc="$t('settings.image_viewer_close_at_bottom_desc')"
+      v-model="settings.imageViewerCloseAtBottom"
+    />
   </SettingsItemGroup>
 
   <CommentStaticFilterSettings />

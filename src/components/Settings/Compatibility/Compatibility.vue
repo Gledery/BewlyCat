@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { settings } from '~/logic'
 
-import SettingsGrid from '../components/SettingsGrid.vue'
 import SettingsItemGroup from '../components/SettingsItemGroup.vue'
 import SettingsSwitch from '../components/SettingsSwitch.vue'
 </script>
@@ -27,22 +26,18 @@ import SettingsSwitch from '../components/SettingsSwitch.vue'
         :desc="$t('settings.enable_clean_share_link_desc')"
         v-model="settings.enableCleanShareLink"
       />
-      <SettingsGrid
+      <SettingsSwitch
         v-if="settings.enableCleanShareLink"
-        role="group"
-        :aria-label="$t('settings.group_clean_share_link')"
-      >
-        <SettingsSwitch
-          :title="$t('settings.clean_share_link_include_title')"
-          :help="$t('settings.clean_share_link_include_title_desc')"
-          v-model="settings.cleanShareLinkIncludeTitle"
-        />
-        <SettingsSwitch
-          :title="$t('settings.clean_share_link_remove_tracking_params')"
-          :help="$t('settings.clean_share_link_remove_tracking_params_desc')"
-          v-model="settings.cleanShareLinkRemoveTrackingParams"
-        />
-      </SettingsGrid>
+        :title="$t('settings.clean_share_link_include_title')"
+        :desc="$t('settings.clean_share_link_include_title_desc')"
+        v-model="settings.cleanShareLinkIncludeTitle"
+      />
+      <SettingsSwitch
+        v-if="settings.enableCleanShareLink"
+        :title="$t('settings.clean_share_link_remove_tracking_params')"
+        :desc="$t('settings.clean_share_link_remove_tracking_params_desc')"
+        v-model="settings.cleanShareLinkRemoveTrackingParams"
+      />
     </SettingsItemGroup>
   </div>
 </template>

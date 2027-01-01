@@ -21,7 +21,6 @@ import {
   getRecommendationModeOption,
 } from '~/utils/recommendationMode'
 
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItem from '../../components/SettingsItem.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsSwitch from '../../components/SettingsSwitch.vue'
@@ -406,33 +405,26 @@ function handleToggleHomeTab(tab: Settings['homePageTabVisibilityList'][number],
         />
 
         <template v-if="settings.showImmersiveModeEntry">
-          <SettingsGrid :label="$t('settings.immersive_navigation')">
-            <SettingsSwitch
-              :title="$t('settings.immersive_wheel_switch')"
-              :help="$t('settings.immersive_wheel_switch_desc')"
-              v-model="settings.immersiveWheelSwitch"
-            />
-
-            <SettingsSwitch
-              :title="$t('settings.immersive_keyboard_switch')"
-              :help="$t('settings.immersive_keyboard_switch_desc')"
-              v-model="settings.immersiveKeyboardSwitch"
-            />
-          </SettingsGrid>
-
-          <SettingsGrid :label="$t('settings.immersive_playback')">
-            <SettingsSwitch
-              :title="$t('settings.immersive_auto_play')"
-              :help="$t('settings.immersive_auto_play_desc')"
-              v-model="settings.immersiveAutoPlay"
-            />
-
-            <SettingsSwitch
-              :title="$t('settings.immersive_auto_next')"
-              :help="$t('settings.immersive_auto_next_desc')"
-              v-model="settings.immersiveAutoNext"
-            />
-          </SettingsGrid>
+          <SettingsSwitch
+            :title="$t('settings.immersive_wheel_switch')"
+            :desc="$t('settings.immersive_wheel_switch_desc')"
+            v-model="settings.immersiveWheelSwitch"
+          />
+          <SettingsSwitch
+            :title="$t('settings.immersive_keyboard_switch')"
+            :desc="$t('settings.immersive_keyboard_switch_desc')"
+            v-model="settings.immersiveKeyboardSwitch"
+          />
+          <SettingsSwitch
+            :title="$t('settings.immersive_auto_play')"
+            :desc="$t('settings.immersive_auto_play_desc')"
+            v-model="settings.immersiveAutoPlay"
+          />
+          <SettingsSwitch
+            :title="$t('settings.immersive_auto_next')"
+            :desc="$t('settings.immersive_auto_next_desc')"
+            v-model="settings.immersiveAutoNext"
+          />
 
           <SettingsSwitch
             :title="$t('settings.immersive_preload_next')"
@@ -453,24 +445,23 @@ function handleToggleHomeTab(tab: Settings['homePageTabVisibilityList'][number],
           :desc="$t('settings.show_recommendation_filter_entry_desc')"
         />
 
-        <SettingsGrid>
-          <SettingsSwitch
-            v-model="settings.disableFilterForFollowedUser"
-            :title="$t('settings.disable_filters_for_followed_users')"
-            :label="$t('settings.disable_filters_for_followed_users_label')"
-          />
-          <SettingsSwitch
-            v-model="settings.filterOutVerticalVideos"
-            :title="$t('settings.filter_out_vertical_videos')"
-            :label="$t('home.recommendation_filter.vertical_videos')"
-            :hint="$t('settings.filter_app_only')"
-          />
+        <SettingsSwitch
+          v-model="settings.disableFilterForFollowedUser"
+          :title="$t('settings.disable_filters_for_followed_users')"
+          :desc="$t('settings.disable_filters_for_followed_users_label')"
+        />
+        <SettingsSwitch
+          v-model="settings.filterOutVerticalVideos"
+          :title="$t('settings.filter_out_vertical_videos')"
+          :hint="$t('settings.filter_app_only')"
+        />
+        <div class="numeric-filter-list">
           <NumericFilterCell
             v-for="field in numericFilterFields"
             :key="field.enabledKey"
             :field="field"
           />
-        </SettingsGrid>
+        </div>
 
         <SettingsSwitch
           v-for="rule in ruleFilters"
@@ -578,6 +569,13 @@ function handleToggleHomeTab(tab: Settings['homePageTabVisibilityList'][number],
   display: flex;
   flex-wrap: wrap;
   gap: var(--bew-space-2);
+}
+
+// 数值过滤行不是 SettingsItem，需自带垂直节奏（原为网格 gap，拆网格后显式补回）。
+.numeric-filter-list {
+  display: grid;
+  gap: var(--bew-space-2);
+  padding-block: var(--bew-space-2);
 }
 
 .filter-rule-desc {

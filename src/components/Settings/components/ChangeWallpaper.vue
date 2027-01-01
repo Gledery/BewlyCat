@@ -36,7 +36,6 @@ import {
   WALLPAPER_CACHE_PERMANENT,
 } from '~/utils/wallpaperCache'
 
-import SettingsGrid from './SettingsGrid.vue'
 import SettingsItem from './SettingsItem.vue'
 import SettingsItemGroup from './SettingsItemGroup.vue'
 import SettingsSliderRow from './SettingsSliderRow.vue'
@@ -832,7 +831,7 @@ onMounted(() => {
         v-model="settings[isGlobal ? 'enableWallpaperMasking' : 'searchPageEnableWallpaperMasking']"
         performance-impact
       />
-      <SettingsGrid
+      <template
         v-if="
           isGlobal ? settings.enableWallpaperMasking : settings.searchPageEnableWallpaperMasking
         "
@@ -850,7 +849,7 @@ onMounted(() => {
           :max="60"
           unit="px"
         />
-      </SettingsGrid>
+      </template>
     </template>
   </SettingsItemGroup>
 </template>

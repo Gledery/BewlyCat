@@ -22,7 +22,6 @@ import {
   subscribeDownloadsPermissionChanges,
 } from '~/utils/videoScreenshotDownload'
 
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItem from '../../components/SettingsItem.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsSwitch from '../../components/SettingsSwitch.vue'
@@ -262,16 +261,14 @@ const playerDefaultStateOptions = computed<{ label: string; value: PlayerDefault
       :title="t('settings.group_playback_memory')"
       :desc="t('settings.group_playback_memory_desc')"
     >
-      <SettingsGrid role="group" :aria-label="t('settings.group_playback_memory')">
-        <SettingsSwitch
-          v-for="option in playbackMemoryOptions"
-          :key="option.setting"
-          :model-value="settings[option.setting]"
-          :title="option.label"
-          :icon="option.icon"
-          @update:model-value="updatePlaybackMemory(option.setting, $event)"
-        />
-      </SettingsGrid>
+      <SettingsSwitch
+        v-for="option in playbackMemoryOptions"
+        :key="option.setting"
+        :model-value="settings[option.setting]"
+        :title="option.label"
+        :icon="option.icon"
+        @update:model-value="updatePlaybackMemory(option.setting, $event)"
+      />
 
       <Dialog
         v-if="showVideoQualityMemoryConfirm"

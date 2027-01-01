@@ -5,7 +5,6 @@ import { settings } from '~/logic'
 import { normalizeKeyboardVolumeStep } from '~/utils/keyboardVolume'
 import { normalizeWheelVolumeStep } from '~/utils/wheelVolume'
 
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsSliderRow from '../../components/SettingsSliderRow.vue'
 import SettingsSwitch from '../../components/SettingsSwitch.vue'
@@ -52,24 +51,24 @@ const { t } = useI18n()
         :desc="t('settings.local_loudness.description')"
         v-model="settings.localLoudnessEnabled"
       />
-      <SettingsGrid v-if="settings.localLoudnessEnabled">
-        <SettingsSliderRow
-          v-model="settings.localLoudnessTarget"
-          :title="t('settings.local_loudness.target')"
-          :desc="t('settings.local_loudness.target_desc')"
-          :min="-24"
-          :max="-14"
-          unit=" LUFS"
-        />
-        <SettingsSliderRow
-          v-model="settings.localLoudnessStrength"
-          :title="t('settings.local_loudness.strength')"
-          :desc="t('settings.local_loudness.strength_desc')"
-          :min="40"
-          :max="100"
-          unit="%"
-        />
-      </SettingsGrid>
+      <SettingsSliderRow
+        v-if="settings.localLoudnessEnabled"
+        v-model="settings.localLoudnessTarget"
+        :title="t('settings.local_loudness.target')"
+        :desc="t('settings.local_loudness.target_desc')"
+        :min="-24"
+        :max="-14"
+        unit=" LUFS"
+      />
+      <SettingsSliderRow
+        v-if="settings.localLoudnessEnabled"
+        v-model="settings.localLoudnessStrength"
+        :title="t('settings.local_loudness.strength')"
+        :desc="t('settings.local_loudness.strength_desc')"
+        :min="40"
+        :max="100"
+        unit="%"
+      />
     </SettingsItemGroup>
 
     <SettingsItemGroup
@@ -81,18 +80,16 @@ const { t } = useI18n()
         :desc="t('settings.show_video_loudness_button_desc')"
         v-model="settings.showLocalLoudnessControl"
       />
-      <SettingsGrid>
-        <SettingsSwitch
-          :title="t('settings.player_adjustment.show_picture')"
-          :desc="t('settings.player_adjustment.show_picture_desc')"
-          v-model="settings.playerPictureAdjustmentEnabled"
-        />
-        <SettingsSwitch
-          :title="t('settings.player_adjustment.show_audio_delay')"
-          :desc="t('settings.player_adjustment.show_audio_delay_desc')"
-          v-model="settings.playerAudioDelayEnabled"
-        />
-      </SettingsGrid>
+      <SettingsSwitch
+        :title="t('settings.player_adjustment.show_picture')"
+        :desc="t('settings.player_adjustment.show_picture_desc')"
+        v-model="settings.playerPictureAdjustmentEnabled"
+      />
+      <SettingsSwitch
+        :title="t('settings.player_adjustment.show_audio_delay')"
+        :desc="t('settings.player_adjustment.show_audio_delay_desc')"
+        v-model="settings.playerAudioDelayEnabled"
+      />
     </SettingsItemGroup>
   </div>
 </template>

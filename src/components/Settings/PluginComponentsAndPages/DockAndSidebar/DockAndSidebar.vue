@@ -12,7 +12,6 @@ import { useMainStore } from '~/stores/mainStore'
 import type { DockDisplayMode } from '~/utils/dockDisplayMode'
 import { getDockDisplayMode, setDockDisplayMode } from '~/utils/dockDisplayMode'
 
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItem from '../../components/SettingsItem.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsSwitch from '../../components/SettingsSwitch.vue'
@@ -218,56 +217,42 @@ function updateDockItemPageMode(dockItem: DockItem, useOriginalBiliPage: boolean
           </draggable>
         </template>
       </SettingsItem>
-      <SettingsGrid :label="$t('settings.group_visual_effects')" :columns="3">
-        <SettingsSwitch
-          :title="$t('settings.enable_dock_glowing_effect')"
-          :label="$t('settings.enable_dock_glowing_effect_label')"
-          v-model="settings.enableDockGlowingEffect"
-        />
-        <SettingsSwitch
-          :title="$t('settings.enable_dock_icon_animation')"
-          :label="$t('settings.enable_dock_icon_animation_label')"
-          :help="$t('settings.enable_dock_icon_animation_desc')"
-          v-model="settings.enableDockIconAnimation"
-        />
-      </SettingsGrid>
-      <SettingsGrid :label="$t('settings.dock_shortcut_buttons')" :columns="3">
-        <SettingsSwitch
-          :title="$t('settings.show_layout_edit_button')"
-          :label="$t('settings.show_layout_edit_button_label')"
-          :help="$t('settings.show_layout_edit_button_desc')"
-          v-model="settings.showLayoutEditButton"
-        />
-        <SettingsSwitch
-          :title="$t('settings.enable_light_dark_mode_switcher')"
-          :label="$t('settings.enable_light_dark_mode_switcher_label')"
-          v-model="settings.enableLightDarkModeSwitcherOnDock"
-        />
-        <SettingsSwitch
-          v-if="!settings.useOriginalBilibiliHomepage"
-          :title="$t('settings.enable_undo_refresh_button')"
-          :label="$t('settings.enable_undo_refresh_button_label')"
-          :help="$t('settings.enable_undo_refresh_button_desc')"
-          v-model="settings.enableUndoRefreshButton"
-        />
-      </SettingsGrid>
-      <SettingsGrid :label="$t('settings.dock_scroll_refresh')" :columns="3">
-        <SettingsSwitch
-          :title="$t('settings.enable_back_to_top_button_on_dock')"
-          :label="$t('settings.enable_back_to_top_button_on_dock_label')"
-          v-model="settings.enableBackToTopButtonOnDock"
-        />
-        <SettingsSwitch
-          :title="$t('settings.enable_refresh_button_on_dock')"
-          :label="$t('settings.enable_refresh_button_on_dock_label')"
-          v-model="settings.enableRefreshButtonOnDock"
-        />
-        <SettingsSwitch
-          :title="$t('settings.back_to_top_and_refresh_buttons_are_separated')"
-          :label="$t('settings.back_to_top_and_refresh_buttons_are_separated_label')"
-          v-model="settings.backToTopAndRefreshButtonsAreSeparated"
-        />
-      </SettingsGrid>
+      <SettingsSwitch
+        :title="$t('settings.enable_dock_glowing_effect')"
+        v-model="settings.enableDockGlowingEffect"
+      />
+      <SettingsSwitch
+        :title="$t('settings.enable_dock_icon_animation')"
+        :desc="$t('settings.enable_dock_icon_animation_desc')"
+        v-model="settings.enableDockIconAnimation"
+      />
+      <SettingsSwitch
+        :title="$t('settings.show_layout_edit_button')"
+        :desc="$t('settings.show_layout_edit_button_desc')"
+        v-model="settings.showLayoutEditButton"
+      />
+      <SettingsSwitch
+        :title="$t('settings.enable_light_dark_mode_switcher')"
+        v-model="settings.enableLightDarkModeSwitcherOnDock"
+      />
+      <SettingsSwitch
+        v-if="!settings.useOriginalBilibiliHomepage"
+        :title="$t('settings.enable_undo_refresh_button')"
+        :desc="$t('settings.enable_undo_refresh_button_desc')"
+        v-model="settings.enableUndoRefreshButton"
+      />
+      <SettingsSwitch
+        :title="$t('settings.enable_back_to_top_button_on_dock')"
+        v-model="settings.enableBackToTopButtonOnDock"
+      />
+      <SettingsSwitch
+        :title="$t('settings.enable_refresh_button_on_dock')"
+        v-model="settings.enableRefreshButtonOnDock"
+      />
+      <SettingsSwitch
+        :title="$t('settings.back_to_top_and_refresh_buttons_are_separated')"
+        v-model="settings.backToTopAndRefreshButtonsAreSeparated"
+      />
     </SettingsItemGroup>
 
     <SettingsItemGroup

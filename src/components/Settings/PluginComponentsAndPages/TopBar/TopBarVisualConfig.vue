@@ -12,7 +12,6 @@ import type { NotificationBadgeSettings } from '~/utils/notificationBadge'
 
 import SettingsControlList from '../../components/SettingsControlList.vue'
 import SettingsControlRow from '../../components/SettingsControlRow.vue'
-import SettingsGrid from '../../components/SettingsGrid.vue'
 import SettingsItem from '../../components/SettingsItem.vue'
 import SettingsItemGroup from '../../components/SettingsItemGroup.vue'
 import SettingsItemSubgroup from '../../components/SettingsItemSubgroup.vue'
@@ -400,14 +399,12 @@ ensureTopBarComponentsConfig()
         :title="$t('settings.notification_badge_types')"
         :desc="$t('settings.notification_badge_types_desc')"
       >
-        <SettingsGrid>
-          <SettingsSwitch
-            v-for="type in notificationTypes"
-            :key="type.key"
-            :title="$t(type.title)"
-            v-model="settings[type.key]"
-          />
-        </SettingsGrid>
+        <SettingsSwitch
+          v-for="type in notificationTypes"
+          :key="type.key"
+          :title="$t(type.title)"
+          v-model="settings[type.key]"
+        />
       </SettingsItemSubgroup>
 
       <SettingsSwitch
