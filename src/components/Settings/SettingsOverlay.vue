@@ -378,25 +378,12 @@ onBeforeUnmount(() => {
         >
           <!-- Mask -->
           <div
+            class="settings-header-mask"
+            :class="{ frosted: settings.enableFrostedGlass }"
             pos="absolute top-0 left-0"
             w-inherit
             h-inherit
             pointer-events-none
-            :style="{
-              maskImage: settings.enableFrostedGlass
-                ? 'linear-gradient(to bottom, black 0%, black 60%, transparent 100%)'
-                : 'none',
-              WebkitMaskImage: settings.enableFrostedGlass
-                ? 'linear-gradient(to bottom, black 0%, black 60%, transparent 100%)'
-                : 'none',
-              backgroundColor: settings.enableFrostedGlass
-                ? 'transparent'
-                : 'var(--bew-elevated-alt-solid)',
-              backdropFilter: settings.enableFrostedGlass ? 'blur(3px) saturate(180%)' : 'none',
-              WebkitBackdropFilter: settings.enableFrostedGlass
-                ? 'blur(3px) saturate(180%)'
-                : 'none',
-            }"
             z--1
             rounded-inherit
           />
@@ -608,8 +595,18 @@ onBeforeUnmount(() => {
       box-shadow: none;
     }
 
-    .settings-content > * {
+    // header 含 backdrop-filter 遮罩，按上方说明不得参与 opacity < 1 过渡，
+    // 改为只淡入其前景内容（它们不是遮罩的祖先），模糊才能全程真实渲染。
+    .settings-content > :not(.settings-header) {
       opacity: 0;
+    }
+
+    .settings-header :is(.settings-breadcrumb, .settings-search, .settings-header-actions) {
+      opacity: 0;
+    }
+
+    .settings-header-mask.frosted {
+      backdrop-filter: blur(0px) saturate(100%);
     }
 
     #settings-window .settings-primary-navigation__list {
@@ -638,8 +635,18 @@ onBeforeUnmount(() => {
         box-shadow var(--bew-duration-moderate, 300ms) var(--bew-ease-standard, ease);
     }
 
-    .settings-content > * {
+    .settings-content > :not(.settings-header) {
       transition: opacity var(--bew-duration-moderate, 300ms) var(--bew-ease-standard, ease);
+    }
+
+    .settings-header :is(.settings-breadcrumb, .settings-search, .settings-header-actions) {
+      transition: opacity var(--bew-duration-moderate, 300ms) var(--bew-ease-standard, ease);
+    }
+
+    .settings-header-mask.frosted {
+      transition:
+        backdrop-filter var(--bew-duration-moderate, 300ms) var(--bew-ease-standard, ease),
+        background-color var(--bew-duration-moderate, 300ms) var(--bew-ease-standard, ease);
     }
 
     .settings-primary-navigation__list {
@@ -670,6 +677,7 @@ onBeforeUnmount(() => {
     &.modal-leave-active {
       .settings-content,
       .settings-content > *,
+      .settings-header :is(.settings-breadcrumb, .settings-search, .settings-header-actions),
       .settings-primary-navigation__list,
       .settings-primary-navigation__surface,
       .settings-primary-navigation__list > li {
@@ -762,6 +770,22 @@ onBeforeUnmount(() => {
 
   strong:last-child {
     flex: 1 1 auto;
+  }
+}
+
+// 顶部泛光遮罩：毛玻璃开时模糊提亮并向下渐隐，闭时为实色底衬。
+// backdrop-filter 参与入场编排（见 modal-enter-*）：若挂载即带滤镜，入场动画期间
+// 会被 Chromium 丢弃，动画结束后瞬间生效，形成白色泛光闪现。
+.settings-header-mask {
+  &.frosted {
+    mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+    background-color: transparent;
+    backdrop-filter: blur(3px) saturate(180%);
+  }
+
+  &:not(.frosted) {
+    background-color: var(--bew-elevated-alt-solid);
   }
 }
 
