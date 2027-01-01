@@ -32,7 +32,7 @@ const MENU_SLUGS: Record<SettingsMenu, string> = {
 
 const LOCATE_PARAM = 'locate'
 
-// 原单页「外观」拆分后落入「壁纸与字体」的定位键（仅在 menu === 'Appearance' 时生效，避免影响搜索页壁纸）。
+// 原单页「外观」拆分后落入「壁纸」「字体」二级页的定位键（仅在 menu === 'Appearance' 时生效，避免影响搜索页壁纸）。
 const APPEARANCE_WALLPAPER_TITLE_KEYS = new Set([
   'settings.enable_background',
   'settings.group_wallpaper',
@@ -45,12 +45,13 @@ const APPEARANCE_WALLPAPER_TITLE_KEYS = new Set([
   'settings.enable_wallpaper_masking',
   'settings.wallpaper_mask_opacity',
   'settings.wallpaper_blur_intensity',
+])
+const APPEARANCE_FONTS_TITLE_KEYS = new Set([
   'settings.group_fonts',
   'settings.customize_font',
   'settings.remove_the_indent_from_chinese_punctuation',
   'settings.cjk_latin_autospace',
   'settings.override_danmaku_font',
-  'settings.customize_css',
 ])
 
 // 跨二级页或跨一级分类迁移过的设置定位键，确保旧书签与旧深链接仍能准确落位。
@@ -130,6 +131,10 @@ export function parseSettingsPageHash(hash: string): SettingsNavigationTarget | 
   if (!menu) return undefined
   if (menu === 'Data' && !secondaryPage) return { menu, secondaryPage: 'sync', targetTitleKey }
   if (menu === 'Appearance') {
+    if (targetTitleKey && APPEARANCE_FONTS_TITLE_KEYS.has(targetTitleKey))
+      return { menu, secondaryPage: 'fonts', targetTitleKey }
+    if (targetTitleKey === 'settings.customize_css')
+      return { menu, secondaryPage: 'theme', targetTitleKey }
     if (targetTitleKey && APPEARANCE_WALLPAPER_TITLE_KEYS.has(targetTitleKey))
       return { menu, secondaryPage: 'wallpaper', targetTitleKey }
     if (!secondaryPage) return { menu, secondaryPage: 'theme', targetTitleKey }

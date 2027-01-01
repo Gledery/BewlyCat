@@ -289,11 +289,13 @@ settings:
     go_to_page: 前往呢一頁
   category_general_desc: 設定語言同互動方式，並按需要啟用擴充功能嘅各個部分，可以淨係保留留言、大會員等單項功能。
   category_appearance_desc: 設定視覺效果、主題顏色、頁面樣式、桌布、字型同自訂樣式。
-  category_appearance_theme_desc: 設定全域同影片頁主題、顏色、視覺效果同影片頁樣式。
-  category_appearance_wallpaper_desc: 設定全域背景圖片、自訂字型、排版同自訂 CSS。
+  category_appearance_theme_desc: 設定全域同影片頁主題、顏色、視覺效果、影片頁樣式同自訂 CSS。
+  category_appearance_wallpaper_desc: 設定全域背景圖片同桌布效果。
+  category_appearance_fonts_desc: 設定自訂字型、中文排版同彈幕字型。
   appearance_pages:
     theme: 主題同樣式
-    wallpaper: 桌布同字型
+    wallpaper: 桌布
+    fonts: 字型
   category_shortcuts_desc: 啟用、修改或者重設 BewlyCat 快捷鍵。Bilibili 官方快捷鍵只供查閱。
   breadcrumb: 設定位置
   group_modules_interface: 介面模組

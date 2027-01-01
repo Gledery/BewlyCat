@@ -461,7 +461,7 @@ function openStandaloneSettingsForFont() {
   closeDropdown(false)
   openSettingsPage({
     menu: 'Appearance',
-    secondaryPage: 'wallpaper',
+    secondaryPage: 'fonts',
     targetTitleKey: 'settings.customize_font',
   })
 }

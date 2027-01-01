@@ -97,6 +97,12 @@ const appearanceWallpaperRoute: SearchRoute = {
   secondaryTitleKey: 'settings.appearance_pages.wallpaper',
   storageKey: appearanceStorageKey,
 }
+const appearanceFontsRoute: SearchRoute = {
+  menu: MenuType.Appearance,
+  secondaryPage: 'fonts',
+  secondaryTitleKey: 'settings.appearance_pages.fonts',
+  storageKey: appearanceStorageKey,
+}
 const homeRoute: SearchRoute = {
   menu: MenuType.BewlyPages,
   secondaryPage: 'home',
@@ -400,22 +406,21 @@ const baseSettingsSearchEntries: SettingsSearchEntry[] = [
   ),
   ...createEntries(
     appearanceWallpaperRoute,
-    [
-      'settings.enable_background',
-      ...wallpaperTitleKeys,
-      'settings.group_fonts',
-      'settings.customize_font',
-      'settings.remove_the_indent_from_chinese_punctuation',
-      'settings.cjk_latin_autospace',
-      'settings.override_danmaku_font',
-      'settings.customize_css',
-    ],
+    ['settings.enable_background', ...wallpaperTitleKeys],
     {
       keywordKeysByTitleKey: {
         'settings.wallpaper_cache_time': wallpaperCacheModeOptionKeys,
       },
     },
   ),
+  ...createEntries(appearanceFontsRoute, [
+    'settings.group_fonts',
+    'settings.customize_font',
+    'settings.remove_the_indent_from_chinese_punctuation',
+    'settings.cjk_latin_autospace',
+    'settings.override_danmaku_font',
+  ]),
+  ...createEntries(appearanceThemeRoute, ['settings.customize_css']),
 
   ...createEntries(homeRoute, ['settings.following_sort'], {
     keywordKeys: [

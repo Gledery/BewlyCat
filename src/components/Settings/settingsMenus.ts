@@ -9,6 +9,7 @@ export type { SettingsMenuDefinition, SettingsSecondaryPage }
 // 避免首屏解析设置子页及其重型依赖（vuedraggable / sortablejs / qrcode 等）。
 export const settingsMenus: SettingsMenuDefinition[] = createSettingsMenus({
   About: defineAsyncComponent(() => import('./About/About.vue')),
+  AppearanceFonts: defineAsyncComponent(() => import('./Appearance/AppearanceFonts.vue')),
   AppearanceTheme: defineAsyncComponent(() => import('./Appearance/AppearanceTheme.vue')),
   AppearanceWallpaper: defineAsyncComponent(() => import('./Appearance/AppearanceWallpaper.vue')),
   Ambilight: defineAsyncComponent(

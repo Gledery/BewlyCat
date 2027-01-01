@@ -47,6 +47,7 @@ export interface SettingsMenuDefinition extends MenuItem {
 export interface SettingsMenuComponents {
   About: Component
   AppearanceTheme: Component
+  AppearanceFonts: Component
   AppearanceWallpaper: Component
   Ambilight: Component
   AutoPlay: Component
@@ -117,8 +118,8 @@ export function createSettingsMenus(components: SettingsMenuComponents): Setting
           component: components.AppearanceTheme,
           related: () => [
             {
-              titleKey: 'settings.appearance_pages.wallpaper',
-              target: to('Appearance', 'wallpaper', 'settings.group_fonts'),
+              titleKey: 'settings.appearance_pages.fonts',
+              target: to('Appearance', 'fonts', 'settings.group_fonts'),
             },
             {
               titleKey: 'settings.top_bar_style',
@@ -142,19 +143,34 @@ export function createSettingsMenus(components: SettingsMenuComponents): Setting
             ...(isBewlyPagesEnabled()
               ? [
                   {
-                    titleKey: 'settings.related_card_fonts',
-                    target: to(
-                      'BewlyComponents',
-                      'video-card',
-                      'settings.video_card_title_font_size',
-                    ),
-                  },
-                  {
                     titleKey: 'settings.individually_set_search_page_wallpaper',
                     target: to(
                       'BewlyPages',
                       'search',
                       'settings.individually_set_search_page_wallpaper',
+                    ),
+                  },
+                ]
+              : []),
+          ],
+        },
+        {
+          value: 'fonts',
+          titleKey: 'settings.appearance_pages.fonts',
+          descriptionKey: 'settings.category_appearance_fonts_desc',
+          icon: 'i-tabler:typography',
+          iconActivated: 'i-tabler:typography',
+          component: components.AppearanceFonts,
+          related: () => [
+            appearanceTheme,
+            ...(isBewlyPagesEnabled()
+              ? [
+                  {
+                    titleKey: 'settings.related_card_fonts',
+                    target: to(
+                      'BewlyComponents',
+                      'video-card',
+                      'settings.video_card_title_font_size',
                     ),
                   },
                 ]
@@ -323,7 +339,7 @@ export function createSettingsMenus(components: SettingsMenuComponents): Setting
           related: () => [
             {
               titleKey: 'settings.group_fonts',
-              target: to('Appearance', 'wallpaper', 'settings.customize_font'),
+              target: to('Appearance', 'fonts', 'settings.customize_font'),
             },
             cardOpening,
             {

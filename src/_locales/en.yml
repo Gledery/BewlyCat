@@ -289,11 +289,13 @@ settings:
     go_to_page: Open page
   category_general_desc: Configure language and interaction, and turn on only the parts of the extension you need, such as just comment or VIP features.
   category_appearance_desc: Configure visual effects, theme colors, page styles, wallpaper, fonts, and custom CSS.
-  category_appearance_theme_desc: Configure global and video page themes, colors, visual effects, and video page styles.
-  category_appearance_wallpaper_desc: Configure global wallpaper, custom fonts, typography, and custom CSS.
+  category_appearance_theme_desc: Configure global and video page themes, colors, visual effects, video page styles, and custom CSS.
+  category_appearance_wallpaper_desc: Configure the global wallpaper and wallpaper effects.
+  category_appearance_fonts_desc: Configure custom fonts, CJK typography, and the danmaku font.
   appearance_pages:
     theme: Theme & Style
-    wallpaper: Wallpaper & Fonts
+    wallpaper: Wallpaper
+    fonts: Fonts
   category_shortcuts_desc: Enable, customize or reset BewlyCat shortcuts. Bilibili's own shortcuts are listed for reference only.
   breadcrumb: Settings location
   group_modules_interface: Interface

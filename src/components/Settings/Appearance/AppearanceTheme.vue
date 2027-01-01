@@ -5,7 +5,12 @@ import { useI18n } from 'vue-i18n'
 import Button from '~/components/Button.vue'
 import Select from '~/components/Select.vue'
 import { useBewlyApp } from '~/composables/useAppProvider'
-import { FROSTED_GLASS_BLUR_MAX_PX, FROSTED_GLASS_BLUR_MIN_PX, settings } from '~/logic'
+import {
+  FROSTED_GLASS_BLUR_MAX_PX,
+  FROSTED_GLASS_BLUR_MIN_PX,
+  localSettings,
+  settings,
+} from '~/logic'
 import { requestBilibiliTab } from '~/utils/settingsPage'
 import { DEFAULT_THEME_COLOR, normalizeThemeColor, resolveCssColorToHex } from '~/utils/themeColor'
 
@@ -384,6 +389,25 @@ const changeDarkModeBaseColorThrottle = useThrottleFn(
           {{ $t('settings.btn.open_settings') }}
         </Button>
       </SettingsItem>
+    </SettingsItemGroup>
+
+    <SettingsItemGroup>
+      <SettingsSwitch
+        :title="$t('settings.customize_css')"
+        :desc="$t('settings.customize_css_desc')"
+        warning
+        icon="i-tabler-alert-triangle"
+        :badge="$t('settings.badge_advanced')"
+        v-model="localSettings.customizeCSS"
+      >
+        <template v-if="localSettings.customizeCSS" #bottom>
+          <CodeEditor
+            v-model="localSettings.customizeCSSContent"
+            language="css"
+            @keydown.stop.passive="() => {}"
+          />
+        </template>
+      </SettingsSwitch>
     </SettingsItemGroup>
   </div>
 </template>
