@@ -212,11 +212,7 @@ const momentsTabsPositionOptions = computed<{ label: string; value: TabsPosition
 <template>
   <div>
     <template v-if="showBewlySections">
-      <SettingsItemGroup
-        :title="$t('settings.group_new_moments_page')"
-        :desc="$t('settings.group_new_moments_page_desc')"
-        warning-desc
-      >
+      <SettingsItemGroup :title="$t('settings.group_new_moments_page')">
         <SettingsItem
           :title="$t('settings.moments_layout_preset')"
           :desc="$t('settings.moments_layout_preset_desc')"

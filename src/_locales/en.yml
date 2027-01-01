@@ -500,7 +500,6 @@ settings:
   group_home_layout: Home Layout
   group_original_moments_page: Original Bilibili Moments
   group_new_moments_page: Bewly Moments
-  group_new_moments_page_desc: This page is not final and may change significantly in future updates.
   group_moments_filters: Moments Filters
   group_moments_filters_desc: Filter types and keyword rules are shared between the Bewly Moments page and the original Bilibili Moments page.
   group_moments_sidebar: Moments Sidebar

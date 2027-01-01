@@ -497,7 +497,6 @@ settings:
   group_home_layout: 首頁版面
   group_original_moments_page: Bilibili 原版動態頁
   group_new_moments_page: Bewly 動態頁
-  group_new_moments_page_desc: 此頁面並非最終成品，相關形式後續可能會有較大調整。
   group_moments_filters: 動態過濾
   group_moments_filters_desc: 過濾類型與關鍵字規則在 Bewly 動態頁與 Bilibili 原版動態頁之間共用。
   group_moments_sidebar: 動態頁左側元件
